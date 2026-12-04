@@ -1,449 +1,1481 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#0C0C0A;
-  --bg2:#111110;
-  --bg3:#161614;
-  --white:#EEEAE3;
-  --muted:#5E5C57;
-  --muted2:#8A8880;
-  --gold:#C4A96B;
-  --gold-dim:rgba(196,169,107,0.15);
-  --div:rgba(196,169,107,0.12);
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'DM Sans','Helvetica Neue',sans-serif;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--white);font-family:var(--sans);font-weight:300;overflow-x:hidden;}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheOpenHood | Respect the Machine. Own the Tarmac. — India's Responsible Driving Community</title>
+  <meta name="description" content="TheOpenHood (theopenhood.com) is India's responsible automotive enthusiast community rooted in Pune & Maharashtra. Zero street racing, clean OEM+ builds, and disciplined dawn convoys." />
+  <meta name="theme-color" content="#0B0D10" />
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:normal;}
-.nav-logo{font-family:var(--serif);font-size:1.05rem;font-weight:500;letter-spacing:0.06em;}
-.nav-links{display:flex;gap:2.8rem;align-items:center;}
-.nav-links a{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
-.nav-links a:hover,.nav-links a.gold{color:var(--gold);}
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="TheOpenHood — Responsible Automotive Enthusiast Community" />
+  <meta property="og:description" content="Respect the Machine. Own the Tarmac. Drive Together. Join Pune & Maharashtra's disciplined driving and clean build community." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://theopenhood.com" />
 
-/* HERO */
-.s-hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 3rem 3.5rem;position:relative;border-bottom:1px solid var(--div);overflow:hidden;}
-.hero-bg-art{position:absolute;inset:0;pointer-events:none;}
-.hero-eyebrow{font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:up 0.8s 0.3s both;}
-.hero-h1{font-family:var(--serif);font-size:clamp(4rem,7.5vw,7.8rem);font-weight:400;line-height:1.03;letter-spacing:-0.015em;max-width:880px;opacity:0;animation:up 0.9s 0.55s both;}
-.hero-h1 i{font-style:italic;color:var(--gold);}
-.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4.5rem;opacity:0;animation:up 0.7s 1s both;}
-.hero-sub{font-size:0.7rem;line-height:1.9;color:var(--muted2);max-width:340px;letter-spacing:0.02em;}
-.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;}
-.cta-arrow{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:0.5rem;font-family:var(--sans);}
-.cta-arrow span{font-size:0.9em;transition:transform 0.2s;}
-.cta-arrow:hover span{transform:translateX(4px);}
-.hero-scroll-line{position:absolute;bottom:0;left:50%;width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold));opacity:0.4;}
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-/* STATEMENT */
-.s-statement{padding:7rem 3rem;border-bottom:1px solid var(--div);}
-.stm-label{font-size:0.56rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);margin-bottom:3.5rem;}
-.stm-text{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.8rem);font-weight:400;line-height:1.38;max-width:780px;}
-.stm-text i{font-style:italic;}
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            asphalt: '#0B0D10',
+            gunmetal: '#13171D',
+            steel: '#1C222B',
+            amber: '#F59E0B',
+            amberHover: '#D97706',
+            offwhite: '#F3F4F6',
+            slatemuted: '#9CA3AF',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
 
-/* HIGHLIGHT ROWS */
-.hl-row{display:grid;grid-template-columns:1fr 1fr;min-height:75vh;border-bottom:1px solid var(--div);}
-.hl-row.flip .hl-copy{order:-1;}
-.hl-visual{background:var(--bg2);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:450px;}
-.hl-copy{padding:5rem 4.5rem;display:flex;flex-direction:column;justify-content:center;}
-.hl-idx{font-size:0.54rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;}
-.hl-h2{font-family:var(--serif);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:400;line-height:1.2;margin-bottom:2rem;}
-.hl-h2 i{font-style:italic;color:var(--gold);}
-.hl-p{font-size:0.73rem;line-height:2;color:var(--muted2);max-width:380px;}
-.hl-more{margin-top:2.5rem;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:0.4rem;}
+  <style>
+    body {
+      background-color: #0B0D10;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
 
-/* SVG SCENES */
-svg text{font-family:var(--serif);}
+    /* Telemetry grid background matching events.html */
+    .bg-grid-pattern {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
 
-/* PILLARS TABLE */
-.s-pillars{border-bottom:1px solid var(--div);}
-.pil-head{padding:5rem 3rem 4rem;border-bottom:1px solid var(--div);display:flex;justify-content:space-between;align-items:flex-end;gap:4rem;}
-.pil-head h2{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;line-height:1.1;white-space:nowrap;}
-.pil-head h2 i{font-style:italic;}
-.pil-head p{font-size:0.7rem;color:var(--muted2);line-height:1.85;max-width:360px;}
-.pil-row{display:grid;grid-template-columns:3rem 1fr 1fr;gap:3rem;padding:2.8rem 3rem;border-bottom:1px solid var(--div);align-items:baseline;transition:background 0.25s;}
-.pil-row:hover{background:rgba(196,169,107,0.03);}
-.p-n{font-family:var(--serif);font-size:1rem;color:var(--muted);font-weight:400;}
-.p-t{font-family:var(--serif);font-size:1.25rem;font-weight:400;line-height:1.3;}
-.p-t i{font-style:italic;color:var(--gold);}
-.p-d{font-size:0.68rem;color:var(--muted2);line-height:1.9;}
+    /* Ambient headlight glow */
+    .headlight-glow {
+      background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(245, 158, 11, 0.16) 0%, rgba(11, 13, 16, 0) 75%);
+    }
 
-/* MEMBERSHIP */
-.s-mem{padding:7rem 3rem;border-bottom:1px solid var(--div);background:var(--bg2);}
-.mem-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem;gap:4rem;}
-.mem-top h2{font-family:var(--serif);font-size:clamp(2.8rem,5vw,5.5rem);font-weight:400;line-height:1.02;}
-.mem-top h2 i{font-style:italic;}
-.mem-top p{font-size:0.7rem;color:var(--muted2);line-height:1.9;max-width:340px;}
-.mem-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);}
-.m-tier{background:var(--bg2);padding:3rem 2.5rem;}
-.m-tier.feat{background:var(--bg3);position:relative;}
-.m-tier.feat::after{content:'Most Popular';position:absolute;top:0;right:2rem;font-size:0.48rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--bg2);background:var(--gold);padding:0.35rem 0.8rem;}
-.t-name{font-size:0.54rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;}
-.t-name.g{color:var(--gold);}
-.t-price{font-family:var(--serif);font-size:2.6rem;font-weight:400;line-height:1;margin-bottom:0.3rem;}
-.t-freq{font-size:0.6rem;color:var(--muted);margin-bottom:2.5rem;}
-.t-list{list-style:none;}
-.t-list li{font-size:0.65rem;color:var(--muted2);padding:0.65rem 0;border-top:1px solid var(--div);line-height:1.6;}
-.mem-foot{margin-top:4rem;display:flex;align-items:center;gap:3rem;}
-.mem-foot p{font-size:0.67rem;color:var(--muted);line-height:1.8;max-width:400px;}
+    /* Brushed gunmetal card with crisp 1px border & subtle amber rim lift */
+    .surface-card {
+      background: linear-gradient(145deg, #13171D 0%, #0F1217 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .surface-card:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.85);
+      transform: translateY(-2px);
+    }
 
-/* EVENTS */
-.s-events{border-bottom:1px solid var(--div);}
-.ev-head{padding:5rem 3rem 4rem;border-bottom:1px solid var(--div);display:flex;gap:6rem;align-items:flex-end;}
-.ev-head h2{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;white-space:nowrap;}
-.ev-head h2 i{font-style:italic;}
-.ev-head p{font-size:0.7rem;color:var(--muted2);line-height:1.85;max-width:400px;}
-.ev-row{display:grid;grid-template-columns:90px 1fr auto;padding:2.2rem 3rem;border-bottom:1px solid var(--div);align-items:center;gap:3rem;transition:background 0.25s;}
-.ev-row:hover{background:rgba(196,169,107,0.025);}
-.ev-date-box{text-align:left;}
-.ev-day{font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--gold);line-height:1;}
-.ev-mo{font-size:0.52rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);}
-.ev-name{font-family:var(--serif);font-size:1.1rem;font-weight:400;margin-bottom:0.3rem;}
-.ev-info{font-size:0.62rem;color:var(--muted2);letter-spacing:0.06em;}
-.ev-badge{font-size:0.48rem;letter-spacing:0.22em;text-transform:uppercase;border:1px solid var(--div);color:var(--muted);padding:0.38rem 0.85rem;white-space:nowrap;}
-.ev-badge.gold{border-color:var(--gold);color:var(--gold);}
+    /* Custom checkbox */
+    .rule-checkbox:checked + div {
+      background-color: #F59E0B;
+      border-color: #F59E0B;
+    }
+    .rule-checkbox:checked + div svg {
+      opacity: 1;
+      transform: scale(1);
+    }
 
-/* FOOTER */
-footer{padding:4rem 3rem;border-top:1px solid var(--div);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;background:var(--bg);}
-.f-brand .f-logo{font-family:var(--serif);font-size:1rem;font-weight:500;letter-spacing:0.06em;display:block;margin-bottom:1.5rem;}
-.f-brand p{font-size:0.62rem;color:var(--muted);line-height:1.9;max-width:260px;}
-footer h5{font-size:0.52rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
-footer ul{list-style:none;}
-footer ul li{margin-bottom:0.75rem;}
-footer ul li a{font-size:0.62rem;color:var(--muted);text-decoration:none;letter-spacing:0.04em;transition:color 0.2s;}
-footer ul li a:hover{color:var(--white);}
-.f-bottom{padding:1.5rem 3rem;border-top:1px solid var(--div);display:flex;justify-content:space-between;align-items:center;}
-.f-bottom p{font-size:0.52rem;color:var(--muted);letter-spacing:0.1em;}
-
-/* ANIMATIONS */
-@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.75s cubic-bezier(.16,1,.3,1),transform 0.75s cubic-bezier(.16,1,.3,1);}
-.reveal.in{opacity:1;transform:none;}
-.reveal-delay{transition-delay:0.15s;}
-</style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1C222B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E0B;
+    }
+  </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-amber/30 selection:text-amber">
 
-<nav>
-  <div class="nav-logo">TheOpenHood</div>
-  <div class="nav-links">
-    <a href="#">About</a>
-    <a href="#">Experiences</a>
-    <a href="events.html">Events</a>
-    <a href="#">Merchandise</a>
-    <a href="#" class="gold">Request Access</a>
-  </div>
-</nav>
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR (MATCHING events.html 100%)              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-asphalt/90 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gunmetal border border-white/[0.08] group-hover:border-amber/50 flex items-center justify-center transition-colors shadow-inner">
+            <svg class="w-6 h-6 text-amber" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 18.5C5.5 11.5 11.5 6.5 18 6.5C24.5 6.5 30.5 11.5 34 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M11 16.5C13.2 12.8 15.5 11 18 11C20.5 11 22.8 12.8 25 16.5" stroke="#F3F4F6" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M3.5 19.5H9.5" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M26.5 19.5H32.5" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-offwhite leading-none">
+              THE<span class="text-amber">OPEN</span>HOOD
+            </span>
+            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-slatemuted mt-1">
+              EST. INDIA // RESPONSIBLE DRIVE CULTURE
+            </span>
+          </div>
+        </a>
 
-<!-- HERO -->
-<section class="s-hero">
-  <svg class="hero-bg-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="rg1" cx="65%" cy="38%" r="50%">
-        <stop offset="0%" stop-color="#C4A96B" stop-opacity="0.04"/>
-        <stop offset="100%" stop-color="#C4A96B" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1200" height="800" fill="url(#rg1)"/>
-    <!-- abstract road / horizon lines -->
-    <line x1="0" y1="480" x2="1200" y2="480" stroke="#C4A96B" stroke-opacity="0.05" stroke-width="1"/>
-    <line x1="0" y1="520" x2="1200" y2="520" stroke="#C4A96B" stroke-opacity="0.03" stroke-width="1"/>
-    <line x1="600" y1="480" x2="400" y2="800" stroke="#C4A96B" stroke-opacity="0.04" stroke-width="1"/>
-    <line x1="600" y1="480" x2="800" y2="800" stroke="#C4A96B" stroke-opacity="0.04" stroke-width="1"/>
-    <circle cx="600" cy="480" r="180" fill="none" stroke="#C4A96B" stroke-opacity="0.03" stroke-width="1"/>
-    <circle cx="600" cy="480" r="300" fill="none" stroke="#C4A96B" stroke-opacity="0.02" stroke-width="1"/>
-    <!-- TOH monogram faint -->
-    <text x="920" y="420" font-family="'Playfair Display',serif" font-size="160" font-style="italic" fill="#C4A96B" fill-opacity="0.03" letter-spacing="-5">TOH</text>
-  </svg>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slatemuted">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg bg-amber/10 border border-amber/30 text-amber font-semibold transition-colors">
+            Home
+          </a>
+          <a href="events.html" class="hover:text-offwhite transition-colors">Events &amp; Drives</a>
+          <a href="#ethos" class="hover:text-offwhite transition-colors">Ethos</a>
+          <a href="#garage" class="hover:text-offwhite transition-colors">Community Garage</a>
+          <a href="#pledge" class="hover:text-offwhite transition-colors">Safe Driver Pledge</a>
+        </nav>
 
-  <div class="hero-eyebrow">Invite Only &nbsp;·&nbsp; India &nbsp;·&nbsp; Est. 2024</div>
-  <h1 class="hero-h1">Drive with<br><i>purpose.</i><br>Live with class.</h1>
-  <div class="hero-foot">
-    <p class="hero-sub">India's premier invite-only automotive lifestyle and enthusiast community — where responsible car culture meets premium experience.</p>
-    <div class="hero-actions">
-      <button class="cta-arrow">Request an Invite <span>→</span></button>
-      <button class="cta-arrow" style="color:var(--muted2)">Our Manifesto <span>→</span></button>
+        <!-- Primary Action & Secondary Link -->
+        <div class="flex items-center gap-3">
+          <a href="events.html" class="hidden xl:inline-flex items-center gap-1.5 font-mono text-xs text-slatemuted hover:text-amber transition-colors">
+            <span>Upcoming Drives</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+
+          <a href="#pledge"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber hover:bg-amberHover text-asphalt font-semibold text-sm transition-all shadow-lg shadow-amber/15 active:scale-[0.98]">
+            <span>Join The Convoy</span>
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl bg-gunmetal border border-white/[0.08] text-offwhite hover:border-amber/40 focus:outline-none">
+            <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+            <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-gunmetal border-b border-white/[0.08] px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-amber bg-amber/10 border border-amber/20">Home</a>
+      <a href="events.html" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-white/5">Events &amp; Drives</a>
+      <a href="#ethos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-white/5">Ethos</a>
+      <a href="#garage" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-white/5">Community Garage</a>
+      <a href="#pledge" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-white/5">Safe Driver Pledge</a>
+      <div class="pt-2 flex flex-col gap-2">
+        <a href="events.html" class="mobile-nav-link w-full text-center px-4 py-3 rounded-xl bg-steel border border-white/[0.08] text-offwhite font-mono text-xs uppercase tracking-wider">
+          Upcoming Drives &rarr;
+        </a>
+        <a href="#pledge" class="mobile-nav-link w-full text-center px-4 py-3 rounded-xl bg-amber text-asphalt font-semibold text-sm">
+          Join The Convoy
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (EDITORIAL AUTOMOTIVE TELEMETRY STYLE)                -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-grid-pattern pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-white/[0.08]">
+      <div class="absolute inset-0 headlight-glow pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Live Chapter Status Pill -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gunmetal border border-amber/30">
+            <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
+            <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-amber">
+              LIVE CHAPTER: PUNE • SAHYADRI • KONKAN // ZERO STREET RACING
+            </span>
+          </div>
+          <span class="font-mono text-xs text-slatemuted hidden sm:inline">
+            theopenhood.com // DRIVER-FIRST COLLECTIVE
+          </span>
+        </div>
+
+        <!-- Split Hero Grid -->
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Left 7 Columns: Editorial Headline & Dual CTAs -->
+          <div class="lg:col-span-7">
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-offwhite tracking-tight leading-[1.08]">
+              Respect the Machine.<br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber via-amber to-yellow-200">
+                Own the Tarmac.
+              </span><br />
+              Drive Together.
+            </h1>
+
+            <p class="mt-6 text-slatemuted text-base sm:text-lg leading-relaxed max-w-2xl">
+              TheOpenHood brings together everyday daily-drivers, thoughtful OEM+ builds, and weekend tourers across Pune and Maharashtra who value mechanical sympathy, disciplined convoy formation, and genuine camaraderie over reckless public-road theatrics.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="events.html"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-amber hover:bg-amberHover text-asphalt font-bold text-sm sm:text-base transition-all shadow-lg shadow-amber/20 active:scale-[0.98]">
+                <span>Explore Upcoming Drives</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+
+              <a href="#pledge"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gunmetal/90 hover:bg-steel backdrop-blur-md border border-white/[0.1] hover:border-amber/40 text-offwhite font-semibold text-sm sm:text-base transition-all">
+                <i data-lucide="shield-check" class="w-4 h-4 text-amber"></i>
+                <span>Take the Safe Driver Pledge</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Featured Next Convoy Dispatch Mini-Card -->
+          <div class="lg:col-span-5">
+            <div class="surface-card rounded-2xl p-6 sm:p-7 relative overflow-hidden border border-amber/35">
+              <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-amber/10 blur-3xl pointer-events-none"></div>
+
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-3.5 mb-5">
+                <span class="font-mono text-xs uppercase tracking-widest text-amber flex items-center gap-2">
+                  <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                  NEXT CONVOY DISPATCH
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
+                  18 / 25 SLOTS
+                </span>
+              </div>
+
+              <div class="font-mono text-xs text-amber">SUN, DEC 20, 2026 • FLAG-OFF 05:45 AM</div>
+              <h2 class="mt-1.5 font-display font-bold text-xl sm:text-2xl text-offwhite">
+                Tamhini Ghat &amp; Mulshi Dawn Convoy
+              </h2>
+              <p class="mt-2.5 text-sm text-slatemuted leading-relaxed">
+                Meet at Chandni Chowk, Pune before dawn. Smooth lakeside tarmac, misty Sahyadri curves, Walkie CH-04 marshals, and traditional breakfast pitstop.
+              </p>
+
+              <!-- Mini Waypoint Strip -->
+              <div class="mt-4 p-3.5 rounded-xl bg-asphalt border border-white/[0.08] font-mono text-xs">
+                <div class="flex items-center justify-between text-slatemuted mb-1.5">
+                  <span>ROUTE TELEMETRY</span>
+                  <span class="text-offwhite">145 KM ROUND TRIP</span>
+                </div>
+                <div class="text-offwhite truncate">
+                  Chandni Chowk &rarr; Paud &rarr; Mulshi &rarr; Tamhini Crest
+                </div>
+              </div>
+
+              <!-- Capacity Bar -->
+              <div class="mt-4">
+                <div class="flex justify-between font-mono text-[11px] mb-1.5">
+                  <span class="text-slatemuted">Disciplined Touring Pace</span>
+                  <span class="text-amber font-semibold">7 Slots Left</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-asphalt overflow-hidden border border-white/[0.08]">
+                  <div class="h-full bg-gradient-to-r from-amber to-yellow-300 rounded-full" style="width: 72%;"></div>
+                </div>
+              </div>
+
+              <!-- Direct Link to events.html -->
+              <div class="mt-6">
+                <a href="events.html"
+                  class="w-full py-3 px-4 rounded-xl bg-steel hover:bg-amber text-offwhite hover:text-asphalt border border-white/[0.1] hover:border-amber font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                  <span>View Route Brief &amp; Reserve Slot</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4-Metric Live Telemetry Strip -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 sm:p-5 rounded-2xl bg-gunmetal/90 border border-white/[0.08] flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0">
+              <i data-lucide="ban" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display font-bold text-xl sm:text-2xl text-offwhite block leading-none">0%</span>
+              <span class="font-mono text-[11px] text-slatemuted uppercase mt-1 block">Street Racing Tolerance</span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-gunmetal/90 border border-white/[0.08] flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display font-bold text-xl sm:text-2xl text-offwhite block leading-none">100%</span>
+              <span class="font-mono text-[11px] text-slatemuted uppercase mt-1 block">Briefing-First Convoys</span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-gunmetal/90 border border-white/[0.08] flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-amber/10 border border-amber/25 flex items-center justify-center text-amber shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display font-bold text-xl sm:text-2xl text-offwhite block leading-none">18+</span>
+              <span class="font-mono text-[11px] text-slatemuted uppercase mt-1 block">Curated Sahyadri &amp; Coastal Routes</span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-gunmetal/90 border border-white/[0.08] flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display font-bold text-xl sm:text-2xl text-offwhite block leading-none">340+</span>
+              <span class="font-mono text-[11px] text-slatemuted uppercase mt-1 block">Verified Responsible Drivers</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECTION 1: THE OPEN HOOD ETHOS (#ethos)                            -->
+    <!-- ===================================================================== -->
+    <section id="ethos" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">01 // THE OPEN HOOD ETHOS</span>
+          <h2 class="mt-2.5 font-display font-bold text-3xl sm:text-4xl text-offwhite tracking-tight">
+            Built for Enthusiasts Who Respect the Tarmac.
+          </h2>
+          <p class="mt-3 text-slatemuted text-base sm:text-lg leading-relaxed">
+            Public highways are shared lifelines, not private racetracks. Every member of TheOpenHood upholds three non-negotiable standards that keep our drives safe, respected, and welcoming.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          
+          <!-- Ethos Card 01 -->
+          <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs font-bold text-amber px-2.5 py-1 rounded-md bg-amber/10 border border-amber/25">
+                  01 // DISCIPLINE
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-steel border border-white/[0.08] flex items-center justify-center text-amber">
+                  <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-xl text-offwhite">Zero-Ego Tarmac Discipline</h3>
+              <p class="mt-3 text-sm sm:text-base text-slatemuted leading-relaxed">
+                Staggered 3-second convoy spacing, strict speed-cap adherence, zero blind-corner overtakes in ghats, and mandatory pre-drive safety briefings before every single flag-off.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.08] font-mono text-xs text-amber flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Lead &amp; Sweep Marshals on Walkie CH-04</span>
+            </div>
+          </article>
+
+          <!-- Ethos Card 02 -->
+          <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs font-bold text-amber px-2.5 py-1 rounded-md bg-amber/10 border border-amber/25">
+                  02 // MECHANICAL SYMPATHY
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-steel border border-white/[0.08] flex items-center justify-center text-amber">
+                  <i data-lucide="wrench" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-xl text-offwhite">Open Hoods, Open Knowledge</h3>
+              <p class="mt-3 text-sm sm:text-base text-slatemuted leading-relaxed">
+                From routine fluid flushes, cold tyre pressure telemetry, and brake pad inspections to tasteful OEM+ suspension setups—every clean build and stock daily-driver gets equal respect.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.08] font-mono text-xs text-amber flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Pre-Drive T-CLOCS Readiness Scrutiny</span>
+            </div>
+          </article>
+
+          <!-- Ethos Card 03 -->
+          <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs font-bold text-amber px-2.5 py-1 rounded-md bg-amber/10 border border-amber/25">
+                  03 // INCLUSIVE GARAGE
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-steel border border-white/[0.08] flex items-center justify-center text-amber">
+                  <i data-lucide="coffee" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-xl text-offwhite">Community Over Clout</h3>
+              <p class="mt-3 text-sm sm:text-base text-slatemuted leading-relaxed">
+                No rev-limiting in residential zones, no exclusionary badge snobbery—just early-morning misal and filter coffee stops, clean automotive photography, and lifelong driving friendships.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.08] font-mono text-xs text-amber flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>All Road-Legal Hatchbacks, Sedans &amp; SUVs</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECTION 2: UPCOMING DRIVES PREVIEW (#drives-preview)               -->
+    <!-- ===================================================================== -->
+    <section id="drives-preview" class="py-20 sm:py-28 bg-gunmetal/40 border-b border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">02 // CONVOY SCHEDULE</span>
+            <h2 class="mt-2.5 font-display font-bold text-3xl sm:text-4xl text-offwhite tracking-tight">
+              Upcoming Drives &amp; Tech Clinics
+            </h2>
+            <p class="mt-2.5 text-slatemuted text-base max-w-2xl">
+              Capped convoys and static bay workshops around Pune, Lonavala, and the Western Ghats. View full route checkpoints and reserve your gate pass on the Events page.
+            </p>
+          </div>
+
+          <a href="events.html"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber hover:bg-amberHover text-asphalt font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber/15 self-start lg:self-auto">
+            <span>View Full Calendar &amp; RSVP on Events Page</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 3 Preview Cards -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+          
+          <!-- Preview Card 1 -->
+          <article class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-amber/15 border border-amber/30 font-mono text-[11px] font-medium text-amber">
+                  MOUNTAIN &amp; GHAT RUN
+                </span>
+                <span class="font-mono text-xs text-emerald-400">18/25 Filled</span>
+              </div>
+
+              <div class="font-mono text-xs text-amber">SUN, DEC 20, 2026 • 05:45 AM</div>
+              <h3 class="mt-1.5 font-display font-bold text-xl text-offwhite leading-snug">
+                Tamhini Ghat &amp; Mulshi Dawn Convoy
+              </h3>
+              <p class="mt-2.5 text-sm text-slatemuted leading-relaxed">
+                Sweeping lakeside tarmac and misty Sahyadri hairpins from Chandni Chowk, Pune. Single-file convoy with lead/sweep marshals and traditional breakfast pitstop.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] space-y-2 font-mono text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slatemuted">Distance:</span>
+                  <span class="text-offwhite">145 km Round Trip</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slatemuted">Pace Rating:</span>
+                  <span class="text-emerald-400">Disciplined Touring</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a href="events.html"
+                class="w-full py-2.5 px-4 rounded-xl bg-steel hover:bg-amber text-offwhite hover:text-asphalt border border-white/[0.08] hover:border-amber font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                <span>Inspect Route &amp; RSVP</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Preview Card 2 -->
+          <article class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-amber/15 border border-amber/30 font-mono text-[11px] font-medium text-amber">
+                  GHAT &amp; ESPRESSO RUN
+                </span>
+                <span class="font-mono text-xs text-emerald-400">12/20 Filled</span>
+              </div>
+
+              <div class="font-mono text-xs text-amber">SUN, JAN 03, 2027 • 06:00 AM</div>
+              <h3 class="mt-1.5 font-display font-bold text-xl text-offwhite leading-snug">
+                Lonavala–Aamby Valley Espresso Run
+              </h3>
+              <p class="mt-2.5 text-sm text-slatemuted leading-relaxed">
+                Joint Pune &amp; Mumbai chapter link-up from Urse Toll Plaza. Technical hill-climb bends toward Aamby Valley followed by specialty pour-over coffee.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] space-y-2 font-mono text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slatemuted">Distance:</span>
+                  <span class="text-offwhite">168 km Round Trip</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slatemuted">Pace Rating:</span>
+                  <span class="text-emerald-400">Disciplined Touring</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a href="events.html"
+                class="w-full py-2.5 px-4 rounded-xl bg-steel hover:bg-amber text-offwhite hover:text-asphalt border border-white/[0.08] hover:border-amber font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                <span>Inspect Route &amp; RSVP</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Preview Card 3 -->
+          <article class="surface-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/30 font-mono text-[11px] font-medium text-sky-400">
+                  TECH &amp; DETAILING CLINIC
+                </span>
+                <span class="font-mono text-xs text-amber">26/30 Filled</span>
+              </div>
+
+              <div class="font-mono text-xs text-amber">SAT, JAN 30, 2027 • 08:30 AM</div>
+              <h3 class="mt-1.5 font-display font-bold text-xl text-offwhite leading-snug">
+                Wakad–Hinjewadi OEM+ Alignment Clinic
+              </h3>
+              <p class="mt-2.5 text-sm text-slatemuted leading-relaxed">
+                Hands-on bay workshop in Wakad, PCMC covering 3D wheel alignment geometry, tyre tread wear diagnosis, and two-bucket swirl-free wash techniques.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] space-y-2 font-mono text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slatemuted">Location:</span>
+                  <span class="text-offwhite">Wakad–Hinjewadi, PCMC</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slatemuted">Acoustic Rule:</span>
+                  <span class="text-emerald-400">Zero Revving Zone</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a href="events.html"
+                class="w-full py-2.5 px-4 rounded-xl bg-steel hover:bg-amber text-offwhite hover:text-asphalt border border-white/[0.08] hover:border-amber font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                <span>Inspect Clinic &amp; RSVP</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SECTION 3: THE COMMUNITY GARAGE (#garage)                          -->
+    <!-- ===================================================================== -->
+    <section id="garage" class="py-20 sm:py-28 border-b border-white/[0.08] bg-grid-pattern">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">03 // MEMBER MACHINES</span>
+            <h2 class="mt-2.5 font-display font-bold text-3xl sm:text-4xl text-offwhite tracking-tight">
+              The Community Garage
+            </h2>
+            <p class="mt-2.5 text-slatemuted text-base max-w-2xl">
+              Clean OEM+ setups, thoughtful suspension geometry, sticky street rubber, and meticulous maintenance logs. Click any machine to inspect its telemetry &amp; tech sheet.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="garage-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter community garage builds">
+            <button type="button" data-garage-filter="all"
+              class="garage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber text-asphalt transition-all">
+              All Builds (4)
+            </button>
+            <button type="button" data-garage-filter="hatch-sedan"
+              class="garage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gunmetal text-slatemuted hover:text-offwhite border border-white/[0.08] transition-all">
+              Hatchbacks &amp; Sedans
+            </button>
+            <button type="button" data-garage-filter="tourer-suv"
+              class="garage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gunmetal text-slatemuted hover:text-offwhite border border-white/[0.08] transition-all">
+              Tourers &amp; SUVs
+            </button>
+            <button type="button" data-garage-filter="oem-daily"
+              class="garage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gunmetal text-slatemuted hover:text-offwhite border border-white/[0.08] transition-all">
+              OEM+ Daily
+            </button>
+          </div>
+        </div>
+
+        <!-- Garage Grid -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          
+          <!-- BUILD 1: Amazon Green Hyundai i20 OEM+ Daily Tourer -->
+          <article data-garage-tags="hatch-sedan oem-daily" class="garage-card surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 font-mono text-[11px] font-medium text-emerald-400">
+                    OEM+ DAILY TOURER
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-steel border border-white/[0.08] font-mono text-[11px] text-slatemuted">
+                    AMAZON GREEN
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-slatemuted">WAKAD, PUNE</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-offwhite">
+                Hyundai i20 1.2 / 1.0 Turbo OEM+ Tourer
+              </h3>
+              <p class="font-mono text-xs text-amber mt-1">Owner: Rohan Kulkarni • Chapter Co-Lead</p>
+
+              <p class="mt-3 text-sm text-slatemuted leading-relaxed">
+                Finished in signature Amazon Green and maintained on a strict 7,500 km synthetic oil cycle. Upgraded to Continental UltraContact UC6 rubber, Phillips RacingVision H19 bulbs, and 4K dual-channel dashcam telemetry for Sahyadri dawn runs.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-2 font-mono text-xs">
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Tyres</span>
+                  <span class="text-offwhite font-medium">Continental UC6</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Exhaust</span>
+                  <span class="text-emerald-400 font-medium">100% Stock OEM</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Safety</span>
+                  <span class="text-offwhite font-medium">4K Dashcam + TPMS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button type="button" data-build="i20"
+                class="open-spec-btn w-full py-3 px-4 rounded-xl bg-asphalt hover:bg-steel border border-white/[0.08] hover:border-amber/40 text-offwhite font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber"></i>
+                <span>Inspect Tech Sheet</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- BUILD 2: Skoda Rapid 1.0 TSI Monte Carlo -->
+          <article data-garage-tags="hatch-sedan oem-daily" class="garage-card surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-amber/15 border border-amber/30 font-mono text-[11px] font-medium text-amber">
+                    GHAT CARVER // OEM+
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-steel border border-white/[0.08] font-mono text-[11px] text-slatemuted">
+                    6-SPEED MT
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-slatemuted">BALEWADI, PUNE</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-offwhite">
+                2021 Skoda Rapid 1.0 TSI Monte Carlo
+              </h3>
+              <p class="font-mono text-xs text-amber mt-1">Owner: Siddharth Deshmukh • Convoy Lead</p>
+
+              <p class="mt-3 text-sm text-slatemuted leading-relaxed">
+                Focused purely on braking endurance and chassis composure through Tamhini and Varandha switchbacks. Equipped with Bilstein B4 OEM-spec dampers, Brembo rotors, DOT 5.1 brake fluid, and Michelin Pilot Sport 4 tyres.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-2 font-mono text-xs">
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Tyres</span>
+                  <span class="text-offwhite font-medium">Michelin PS4</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Brakes</span>
+                  <span class="text-amber font-medium">Brembo + DOT 5.1</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Odometer</span>
+                  <span class="text-offwhite font-medium">58,200 km</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button type="button" data-build="rapid"
+                class="open-spec-btn w-full py-3 px-4 rounded-xl bg-asphalt hover:bg-steel border border-white/[0.08] hover:border-amber/40 text-offwhite font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber"></i>
+                <span>Inspect Tech Sheet</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- BUILD 3: Honda City 4th Gen i-VTEC -->
+          <article data-garage-tags="hatch-sedan oem-daily" class="garage-card surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/30 font-mono text-[11px] font-medium text-sky-400">
+                    NATURALLY ASPIRATED
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-steel border border-white/[0.08] font-mono text-[11px] text-slatemuted">
+                    i-VTEC MT
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-slatemuted">KOTHRUD, PUNE</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-offwhite">
+                2018 Honda City ZX 1.5 i-VTEC
+              </h3>
+              <p class="font-mono text-xs text-amber mt-1">Owner: Ananya Patwardhan • Route Marshal</p>
+
+              <p class="mt-3 text-sm text-slatemuted leading-relaxed">
+                Proof that a mechanically healthy, factory-spec sedan delivers endless joy on winding roads. Complete suspension bushing refresh at 65,000 km, Yokohama BlueEarth-GT tyres, and zero-glare leveled LED projectors.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-2 font-mono text-xs">
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Tyres</span>
+                  <span class="text-offwhite font-medium">Yokohama GT</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Engine</span>
+                  <span class="text-emerald-400 font-medium">Factory Stock</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Odometer</span>
+                  <span class="text-offwhite font-medium">74,900 km</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button type="button" data-build="city"
+                class="open-spec-btn w-full py-3 px-4 rounded-xl bg-asphalt hover:bg-steel border border-white/[0.08] hover:border-amber/40 text-offwhite font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber"></i>
+                <span>Inspect Tech Sheet</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- BUILD 4: Mahindra Thar 4x4 Tail Sweep & Recovery Rig -->
+          <article data-garage-tags="tourer-suv" class="garage-card surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-amber/15 border border-amber/30 font-mono text-[11px] font-medium text-amber">
+                    CONVOY SWEEP RIG
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-steel border border-white/[0.08] font-mono text-[11px] text-slatemuted">
+                    4X4 DIESEL
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-slatemuted">PCMC, PUNE</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-offwhite">
+                2023 Mahindra Thar LX 4x4 Hard-Top
+              </h3>
+              <p class="font-mono text-xs text-amber mt-1">Owner: Vikramaditya Rao • Tail Sweep Marshal</p>
+
+              <p class="mt-3 text-sm text-slatemuted leading-relaxed">
+                Our dedicated convoy sweep vehicle on monsoon and Konkan runs. Carries dual-cylinder tyre inflator, heavy-duty kinetic tow strap, jump-starter pack, first-aid trauma kit, and long-range walkie base unit.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-2 font-mono text-xs">
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Tyres</span>
+                  <span class="text-offwhite font-medium">BFGoodrich A/T</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Role</span>
+                  <span class="text-amber font-medium">Tail Support</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slatemuted uppercase">Kit</span>
+                  <span class="text-emerald-400 font-medium">Full Recovery</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button type="button" data-build="thar"
+                class="open-spec-btn w-full py-3 px-4 rounded-xl bg-asphalt hover:bg-steel border border-white/[0.08] hover:border-amber/40 text-offwhite font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber"></i>
+                <span>Inspect Tech Sheet</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SECTION 4: INTERACTIVE SAFE DRIVING PLEDGE & DIGITAL PASS (#pledge)-->
+    <!-- ===================================================================== -->
+    <section id="pledge" class="py-20 sm:py-28 bg-gunmetal/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">04 // MEMBERSHIP &amp; ACCOUNTABILITY</span>
+          <h2 class="mt-2.5 font-display font-bold text-3xl sm:text-4xl text-offwhite tracking-tight">
+            Take the Safe Driver Pledge &amp; Generate Your Pass
+          </h2>
+          <p class="mt-3 text-slatemuted text-base sm:text-lg leading-relaxed">
+            Every member of TheOpenHood commits to our 5-point road-safety charter before joining their first drive. Verify all 5 commitments below to issue your digital member pass.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- Left 7 Columns: 5-Point Interactive Checklist & Driver Details -->
+          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-6">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-offwhite">5-Point Safe Driving Charter</h3>
+              <span id="pledge-progress-badge" class="font-mono text-xs px-3 py-1 rounded-full bg-amber/15 text-amber border border-amber/30">
+                0 / 5 Verified
+              </span>
+            </div>
+
+            <div class="space-y-3" id="pledge-checklist">
+              <!-- Point 1 -->
+              <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-asphalt border border-white/[0.08] hover:border-amber/40 cursor-pointer transition-colors">
+                <input type="checkbox" class="rule-checkbox pledge-checkbox sr-only" />
+                <div class="w-5 h-5 mt-0.5 rounded-md border border-white/25 bg-gunmetal flex items-center justify-center shrink-0 transition-all">
+                  <svg class="w-3.5 h-3.5 text-asphalt opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-sm text-offwhite/90 leading-relaxed">
+                  <strong>1. Strict Lane &amp; Spacing Discipline:</strong> I will maintain a 3-second braking gap, stay in my lane on ghats, and never overtake across solid yellow lines or blind corners.
+                </span>
+              </label>
+
+              <!-- Point 2 -->
+              <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-asphalt border border-white/[0.08] hover:border-amber/40 cursor-pointer transition-colors">
+                <input type="checkbox" class="rule-checkbox pledge-checkbox sr-only" />
+                <div class="w-5 h-5 mt-0.5 rounded-md border border-white/25 bg-gunmetal flex items-center justify-center shrink-0 transition-all">
+                  <svg class="w-3.5 h-3.5 text-asphalt opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-sm text-offwhite/90 leading-relaxed">
+                  <strong>2. Zero Street Racing or Tailgating:</strong> Public highways are never racetracks. I reject competitive speeding, zig-zagging, and aggressive headlight flashing.
+                </span>
+              </label>
+
+              <!-- Point 3 -->
+              <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-asphalt border border-white/[0.08] hover:border-amber/40 cursor-pointer transition-colors">
+                <input type="checkbox" class="rule-checkbox pledge-checkbox sr-only" />
+                <div class="w-5 h-5 mt-0.5 rounded-md border border-white/25 bg-gunmetal flex items-center justify-center shrink-0 transition-all">
+                  <svg class="w-3.5 h-3.5 text-asphalt opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-sm text-offwhite/90 leading-relaxed">
+                  <strong>3. Pre-Drive Briefing &amp; T-CLOCS Compliance:</strong> I will arrive on time for the morning safety briefing with road-legal tyres, brakes, lights, valid insurance, and PUC.
+                </span>
+              </label>
+
+              <!-- Point 4 -->
+              <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-asphalt border border-white/[0.08] hover:border-amber/40 cursor-pointer transition-colors">
+                <input type="checkbox" class="rule-checkbox pledge-checkbox sr-only" />
+                <div class="w-5 h-5 mt-0.5 rounded-md border border-white/25 bg-gunmetal flex items-center justify-center shrink-0 transition-all">
+                  <svg class="w-3.5 h-3.5 text-asphalt opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-sm text-offwhite/90 leading-relaxed">
+                  <strong>4. Zero-Alcohol &amp; Substance Policy:</strong> Absolute zero tolerance for driving under the influence of alcohol or any impairing substance, both before and during meets.
+                </span>
+              </label>
+
+              <!-- Point 5 -->
+              <label class="flex items-start gap-3.5 p-3.5 rounded-xl bg-asphalt border border-white/[0.08] hover:border-amber/40 cursor-pointer transition-colors">
+                <input type="checkbox" class="rule-checkbox pledge-checkbox sr-only" />
+                <div class="w-5 h-5 mt-0.5 rounded-md border border-white/25 bg-gunmetal flex items-center justify-center shrink-0 transition-all">
+                  <svg class="w-3.5 h-3.5 text-asphalt opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-sm text-offwhite/90 leading-relaxed">
+                  <strong>5. Courtesy to Villagers, Cyclists &amp; Pedestrians:</strong> I will slow down through ghat villages, avoid unnecessary horn blasts or exhaust revving, and leave zero litter behind.
+                </span>
+              </label>
+            </div>
+
+            <!-- Driver Registration Inputs -->
+            <div class="mt-6 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="pledge-name" class="block font-mono text-xs uppercase text-slatemuted mb-1.5">Full Name *</label>
+                <input type="text" id="pledge-name" placeholder="e.g., Aarav Joshi"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/[0.08] text-offwhite text-sm placeholder-slatemuted/50 focus:outline-none focus:border-amber" />
+              </div>
+
+              <div>
+                <label for="pledge-city" class="block font-mono text-xs uppercase text-slatemuted mb-1.5">City / Chapter *</label>
+                <input type="text" id="pledge-city" value="Pune" placeholder="e.g., Pune / Mumbai"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/[0.08] text-offwhite text-sm placeholder-slatemuted/50 focus:outline-none focus:border-amber" />
+              </div>
+
+              <div>
+                <label for="pledge-machine" class="block font-mono text-xs uppercase text-slatemuted mb-1.5">Car / Bike Model *</label>
+                <input type="text" id="pledge-machine" placeholder="e.g., Hyundai i20 / Honda City"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/[0.08] text-offwhite text-sm placeholder-slatemuted/50 focus:outline-none focus:border-amber" />
+              </div>
+            </div>
+
+            <!-- Inline Feedback (Never uses alert()) -->
+            <div id="pledge-error-box" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 font-mono text-xs"></div>
+
+            <button type="button" id="generate-pass-btn"
+              class="mt-5 w-full py-3.5 px-6 rounded-xl bg-amber hover:bg-amberHover text-asphalt font-bold text-sm sm:text-base transition-all shadow-lg shadow-amber/20 active:scale-[0.99] flex items-center justify-center gap-2">
+              <i data-lucide="badge-check" class="w-5 h-5"></i>
+              <span>Generate Digital Safe Driver Pass</span>
+            </button>
+          </div>
+
+          <!-- Right 5 Columns: Digital Member Gate Pass (Matches events.html Gate Pass aesthetic) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div id="member-gate-pass" class="rounded-2xl bg-gradient-to-br from-[#1B202A] via-[#13171D] to-[#0B0D10] border-2 border-amber/40 p-6 sm:p-7 relative overflow-hidden shadow-2xl">
+              <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-amber/10 blur-3xl pointer-events-none"></div>
+
+              <!-- Pass Header -->
+              <div class="flex items-center justify-between border-b border-dashed border-white/15 pb-4">
+                <div>
+                  <span class="font-display font-bold text-base text-offwhite">THE<span class="text-amber">OPEN</span>HOOD</span>
+                  <span class="block font-mono text-[10px] text-amber uppercase tracking-widest mt-0.5">OFFICIAL MEMBER GATE PASS</span>
+                </div>
+                <span id="pass-serial-badge" class="px-2.5 py-1 rounded-md bg-steel border border-white/10 text-slatemuted font-mono text-xs font-bold">
+                  TOH-IND-0000
+                </span>
+              </div>
+
+              <!-- Pass Telemetry Details & QR Badge -->
+              <div class="mt-5 grid grid-cols-12 gap-4 items-center">
+                <div class="col-span-8 space-y-3 font-mono text-xs">
+                  <div>
+                    <span class="block text-[10px] text-slatemuted uppercase">Verified Driver</span>
+                    <span id="pass-driver-display" class="text-offwhite font-display font-bold text-lg">Awaiting Signature</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-slatemuted uppercase">Machine</span>
+                    <span id="pass-machine-display" class="text-amber font-semibold">Enter Car / Bike Model</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-slatemuted uppercase">Home Chapter</span>
+                    <span id="pass-city-display" class="text-offwhite">Pune Chapter</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-slatemuted uppercase">Charter Status</span>
+                    <span id="pass-status-display" class="text-slatemuted">0/5 Rules Verified</span>
+                  </div>
+                </div>
+
+                <!-- Vector QR-Style Security Badge (Matching events.html) -->
+                <div class="col-span-4 flex flex-col items-center justify-center p-2.5 rounded-xl bg-white text-asphalt">
+                  <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="18" height="18" stroke="#0B0D10" stroke-width="4"/>
+                    <rect x="10" y="10" width="6" height="6" fill="#0B0D10"/>
+                    <rect x="42" y="4" width="18" height="18" stroke="#0B0D10" stroke-width="4"/>
+                    <rect x="48" y="10" width="6" height="6" fill="#0B0D10"/>
+                    <rect x="4" y="42" width="18" height="18" stroke="#0B0D10" stroke-width="4"/>
+                    <rect x="10" y="48" width="6" height="6" fill="#0B0D10"/>
+                    <rect x="28" y="6" width="6" height="6" fill="#0B0D10"/>
+                    <rect x="28" y="18" width="6" height="12" fill="#0B0D10"/>
+                    <rect x="6" y="28" width="14" height="6" fill="#0B0D10"/>
+                    <rect x="28" y="36" width="10" height="6" fill="#F59E0B"/>
+                    <rect x="44" y="28" width="6" height="14" fill="#0B0D10"/>
+                    <rect x="28" y="48" width="12" height="12" fill="#0B0D10"/>
+                    <rect x="46" y="48" width="14" height="6" fill="#0B0D10"/>
+                    <rect x="54" y="36" width="6" height="8" fill="#0B0D10"/>
+                  </svg>
+                  <span class="font-mono text-[8px] font-bold uppercase tracking-wider mt-1">TOH-VERIFIED</span>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-dashed border-white/15 flex items-center justify-between font-mono text-[10px] text-slatemuted">
+                <span id="pass-footer-seal">PENDING 5/5 PLEDGE</span>
+                <span>THEOPENHOOD.COM</span>
+              </div>
+            </div>
+
+            <!-- Action Controls Unlocked After Signing -->
+            <div id="pass-actions-bar" class="hidden mt-4 space-y-3">
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="copy-member-pass-btn"
+                  class="py-2.5 px-3 rounded-xl bg-gunmetal hover:bg-steel border border-white/[0.08] text-offwhite font-mono text-xs transition-colors">
+                  Copy Pass Text
+                </button>
+                <button type="button" id="download-member-pass-btn"
+                  class="py-2.5 px-3 rounded-xl bg-gunmetal hover:bg-steel border border-white/[0.08] text-amber font-mono text-xs transition-colors">
+                  Download Pass (.txt)
+                </button>
+              </div>
+              <a href="events.html"
+                class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-asphalt font-bold text-xs text-center flex items-center justify-center gap-2 transition-colors">
+                <span>Pass Ready! Proceed to Events &amp; RSVP &rarr;</span>
+              </a>
+              <p id="pass-copy-msg" class="hidden text-center font-mono text-xs text-emerald-400"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER (IDENTICAL TO events.html + GITHUB PAGES DNS HELPER)        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#080A0C] border-t border-white/[0.08] py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/[0.08]">
+        
+        <div>
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gunmetal border border-white/[0.08] flex items-center justify-center">
+              <svg class="w-5 h-5 text-amber" viewBox="0 0 36 24" fill="none">
+                <path d="M2 18.5C5.5 11.5 11.5 6.5 18 6.5C24.5 6.5 30.5 11.5 34 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M11 16.5C13.2 12.8 15.5 11 18 11C20.5 11 22.8 12.8 25 16.5" stroke="#F3F4F6" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-display font-bold text-lg text-offwhite">THE<span class="text-amber">OPEN</span>HOOD</span>
+          </a>
+          <p class="mt-3 text-sm text-slatemuted max-w-md">
+            Respect the Machine. Own the Tarmac. Drive Together. Pune &amp; Maharashtra's responsible automotive community at <span class="font-mono text-offwhite">theopenhood.com</span>.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex flex-wrap items-center gap-5 sm:gap-6 text-sm text-slatemuted">
+          <a href="index.html" class="text-amber font-medium">Home</a>
+          <a href="events.html" class="hover:text-amber transition-colors">Events &amp; Drives</a>
+          <a href="#ethos" class="hover:text-amber transition-colors">Ethos</a>
+          <a href="#garage" class="hover:text-amber transition-colors">Community Garage</a>
+          <a href="#pledge" class="hover:text-amber transition-colors">Safe Driver Pledge</a>
+          <button type="button" id="open-dns-modal-btn"
+            class="px-3 py-1.5 rounded-lg bg-gunmetal hover:bg-steel border border-white/[0.08] hover:border-amber/40 font-mono text-xs text-amber transition-colors">
+            GitHub Pages &amp; DNS Setup
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slatemuted">
+        <p>&copy; 2026 TheOpenHood Community. Drive Responsible.</p>
+        <p class="font-mono text-[11px]">PUNE • SAHYADRI • KONKAN | ZERO STREET RACING</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: BUILD TELEMETRY & TECH SPEC SHEET MODAL                      -->
+  <!-- ===================================================================== -->
+  <div id="spec-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="spec-modal-title">
+    <div class="surface-card rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative border border-amber/40">
+      <button type="button" id="close-spec-modal" aria-label="Close tech spec modal"
+        class="absolute top-5 right-5 p-2 rounded-lg bg-asphalt text-slatemuted hover:text-offwhite border border-white/[0.08]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="font-mono text-xs text-amber uppercase tracking-widest">BUILD TELEMETRY &amp; SPEC SHEET</span>
+      <h3 id="spec-modal-title" class="mt-1 font-display font-bold text-2xl text-offwhite">Vehicle Title</h3>
+      <p id="spec-modal-subtitle" class="font-mono text-xs text-slatemuted mt-1"></p>
+
+      <div id="spec-modal-grid" class="mt-6 space-y-2.5 font-mono text-xs">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div class="mt-5 p-4 rounded-xl bg-asphalt border border-white/[0.08]">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-amber block mb-1">OWNER MAINTENANCE &amp; DRIVING NOTES</span>
+        <p id="spec-modal-notes" class="text-xs text-slatemuted leading-relaxed"></p>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between">
+        <span class="font-mono text-[11px] text-emerald-400">✓ PUC, Insurance &amp; dB Compliant</span>
+        <button type="button" id="close-spec-modal-btn" class="px-5 py-2.5 rounded-xl bg-amber hover:bg-amberHover text-asphalt font-semibold text-xs">
+          Close Spec Sheet
+        </button>
+      </div>
     </div>
   </div>
-  <div class="hero-scroll-line"></div>
-</section>
 
-<!-- STATEMENT -->
-<section class="s-statement reveal">
-  <div class="stm-label">What we are</div>
-  <p class="stm-text">More than a club — TheOpenHood is a <i>movement on wheels.</i> We bring together India's most discerning drivers not just to celebrate cars, but to redefine what responsible automotive culture looks like.</p>
-</section>
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: GITHUB PAGES & CUSTOM DOMAIN DNS SETUP HELPER                -->
+  <!-- ===================================================================== -->
+  <div id="dns-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="dns-modal-title">
+    <div class="surface-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative border border-amber/40">
+      <button type="button" id="close-dns-modal" aria-label="Close DNS setup guide"
+        class="absolute top-5 right-5 p-2 rounded-lg bg-asphalt text-slatemuted hover:text-offwhite border border-white/[0.08]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
 
-<!-- HIGHLIGHT 1 — Curated Experiences -->
-<div class="hl-row reveal">
-  <div class="hl-visual">
-    <svg viewBox="0 0 560 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <!-- mountain road scene -->
-      <rect width="560" height="480" fill="#111110"/>
-      <!-- sky gradient -->
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0C0C0A"/>
-          <stop offset="100%" stop-color="#1A1810"/>
-        </linearGradient>
-        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1C1C1A"/>
-          <stop offset="100%" stop-color="#252420"/>
-        </linearGradient>
-      </defs>
-      <rect width="560" height="480" fill="url(#sky)"/>
-      <!-- horizon mountains -->
-      <polygon points="0,280 120,200 240,230 300,180 380,210 460,170 560,220 560,310 0,310" fill="#161614"/>
-      <polygon points="0,300 80,250 180,260 260,230 360,250 440,220 560,240 560,340 0,340" fill="#131312"/>
-      <!-- road -->
-      <polygon points="200,480 240,310 320,310 360,480" fill="url(#road)"/>
-      <!-- road markings -->
-      <line x1="280" y1="350" x2="280" y2="380" stroke="#C4A96B" stroke-opacity="0.3" stroke-width="2"/>
-      <line x1="278" y1="395" x2="278" y2="415" stroke="#C4A96B" stroke-opacity="0.2" stroke-width="2"/>
-      <!-- car silhouette -->
-      <g transform="translate(215,340)">
-        <rect x="10" y="12" width="100" height="30" rx="4" fill="#C4A96B" fill-opacity="0.12"/>
-        <rect x="20" y="6" width="70" height="20" rx="3" fill="#C4A96B" fill-opacity="0.08"/>
-        <circle cx="28" cy="44" r="8" fill="#1A1A18" stroke="#C4A96B" stroke-opacity="0.3" stroke-width="1.5"/>
-        <circle cx="93" cy="44" r="8" fill="#1A1A18" stroke="#C4A96B" stroke-opacity="0.3" stroke-width="1.5"/>
-        <!-- headlights glow -->
-        <ellipse cx="112" cy="25" rx="12" ry="5" fill="#C4A96B" fill-opacity="0.15"/>
-      </g>
-      <!-- stars -->
-      <circle cx="80" cy="80" r="1" fill="#C4A96B" fill-opacity="0.4"/>
-      <circle cx="160" cy="50" r="0.8" fill="#C4A96B" fill-opacity="0.3"/>
-      <circle cx="420" cy="90" r="1" fill="#C4A96B" fill-opacity="0.4"/>
-      <circle cx="480" cy="60" r="0.7" fill="#C4A96B" fill-opacity="0.25"/>
-      <circle cx="340" cy="110" r="0.9" fill="#C4A96B" fill-opacity="0.3"/>
-      <!-- label -->
-      <text x="30" y="460" font-family="'DM Sans',sans-serif" font-size="9" fill="#5E5C57" letter-spacing="3">CURATED EXPERIENCE</text>
-    </svg>
-  </div>
-  <div class="hl-copy">
-    <div class="hl-idx">01 — Experience</div>
-    <h2 class="hl-h2">Drives that feel like<br><i>nothing else on earth</i></h2>
-    <p class="hl-p">From sunrise runs through the Western Ghats to private track days and high-altitude crossings — every route is handpicked for the landscape, the machine, and the moment. Limited seats. Unforgettable roads.</p>
-    <span class="hl-more">Explore experiences →</span>
-  </div>
-</div>
+      <span class="font-mono text-xs text-amber uppercase tracking-widest">STATIC DEPLOYMENT GUIDE</span>
+      <h3 id="dns-modal-title" class="mt-1 font-display font-bold text-2xl text-offwhite">
+        GitHub Pages &amp; <span class="text-amber">theopenhood.com</span> DNS Setup
+      </h3>
+      <p class="mt-2 text-sm text-slatemuted">
+        Keep <code class="text-offwhite bg-asphalt px-1.5 py-0.5 rounded">index.html</code>, <code class="text-offwhite bg-asphalt px-1.5 py-0.5 rounded">events.html</code>, and <code class="text-offwhite bg-asphalt px-1.5 py-0.5 rounded">CNAME</code> in the root of your GitHub repository.
+      </p>
 
-<!-- HIGHLIGHT 2 — Community & Networking (flipped) -->
-<div class="hl-row flip reveal">
-  <div class="hl-visual">
-    <svg viewBox="0 0 560 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <rect width="560" height="480" fill="#111110"/>
-      <!-- abstract gathering geometry -->
-      <circle cx="280" cy="220" r="140" fill="none" stroke="#C4A96B" stroke-opacity="0.07" stroke-width="1"/>
-      <circle cx="280" cy="220" r="100" fill="none" stroke="#C4A96B" stroke-opacity="0.05" stroke-width="1"/>
-      <circle cx="280" cy="220" r="60" fill="none" stroke="#C4A96B" stroke-opacity="0.08" stroke-width="1"/>
-      <!-- node dots — people -->
-      <circle cx="280" cy="100" r="5" fill="#C4A96B" fill-opacity="0.5"/>
-      <circle cx="370" cy="155" r="4" fill="#C4A96B" fill-opacity="0.35"/>
-      <circle cx="380" cy="260" r="5" fill="#C4A96B" fill-opacity="0.45"/>
-      <circle cx="300" cy="340" r="3.5" fill="#C4A96B" fill-opacity="0.3"/>
-      <circle cx="185" cy="320" r="4.5" fill="#C4A96B" fill-opacity="0.4"/>
-      <circle cx="170" cy="175" r="4" fill="#C4A96B" fill-opacity="0.35"/>
-      <circle cx="215" cy="115" r="3.5" fill="#C4A96B" fill-opacity="0.25"/>
-      <!-- connecting lines -->
-      <line x1="280" y1="100" x2="370" y2="155" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <line x1="370" y1="155" x2="380" y2="260" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <line x1="380" y1="260" x2="300" y2="340" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <line x1="300" y1="340" x2="185" y2="320" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <line x1="185" y1="320" x2="170" y2="175" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <line x1="170" y1="175" x2="280" y2="100" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <line x1="280" y1="100" x2="280" y2="220" stroke="#C4A96B" stroke-opacity="0.08" stroke-width="1"/>
-      <line x1="370" y1="155" x2="280" y2="220" stroke="#C4A96B" stroke-opacity="0.08" stroke-width="1"/>
-      <line x1="380" y1="260" x2="280" y2="220" stroke="#C4A96B" stroke-opacity="0.08" stroke-width="1"/>
-      <!-- center -->
-      <circle cx="280" cy="220" r="8" fill="#C4A96B" fill-opacity="0.2" stroke="#C4A96B" stroke-opacity="0.4" stroke-width="1"/>
-      <text x="30" y="460" font-family="'DM Sans',sans-serif" font-size="9" fill="#5E5C57" letter-spacing="3">PRIVATE NETWORK</text>
-    </svg>
-  </div>
-  <div class="hl-copy">
-    <div class="hl-idx">02 — Community</div>
-    <h2 class="hl-h2">The people are<br><i>the privilege</i></h2>
-    <p class="hl-p">Every member is vetted. Every gathering is intentional. TheOpenHood connects founders, creators, collectors, and connoisseurs — all bound by a shared passion for the drive. Our network is not for sale.</p>
-    <span class="hl-more">About membership →</span>
-  </div>
-</div>
+      <div class="mt-5 space-y-4 text-xs">
+        <div class="p-4 rounded-xl bg-asphalt border border-white/[0.08]">
+          <h4 class="font-display font-bold text-sm text-offwhite mb-2">1. Required DNS Records (Apex &amp; WWW)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-mono border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 text-slatemuted">
+                  <th class="py-1.5 pr-4">Type</th>
+                  <th class="py-1.5 pr-4">Host / Name</th>
+                  <th class="py-1.5">Points To / Value</th>
+                </tr>
+              </thead>
+              <tbody class="text-offwhite divide-y divide-white/5">
+                <tr><td class="py-1.5 text-amber">A</td><td>@</td><td>185.199.108.153</td></tr>
+                <tr><td class="py-1.5 text-amber">A</td><td>@</td><td>185.199.109.153</td></tr>
+                <tr><td class="py-1.5 text-amber">A</td><td>@</td><td>185.199.110.153</td></tr>
+                <tr><td class="py-1.5 text-amber">A</td><td>@</td><td>185.199.111.153</td></tr>
+                <tr><td class="py-1.5 text-sky-400">CNAME</td><td>www</td><td>&lt;your-github-username&gt;.github.io</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-<!-- HIGHLIGHT 3 — Road Safety -->
-<div class="hl-row reveal">
-  <div class="hl-visual">
-    <svg viewBox="0 0 560 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <rect width="560" height="480" fill="#111110"/>
-      <!-- shield / advocacy visual -->
-      <defs>
-        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#C4A96B" stop-opacity="0.15"/>
-          <stop offset="100%" stop-color="#C4A96B" stop-opacity="0.03"/>
-        </linearGradient>
-      </defs>
-      <path d="M280,100 L380,140 L380,240 Q380,310 280,350 Q180,310 180,240 L180,140 Z" fill="url(#sg)" stroke="#C4A96B" stroke-opacity="0.2" stroke-width="1"/>
-      <path d="M280,118 L365,153 L365,238 Q365,300 280,336 Q195,300 195,238 L195,153 Z" fill="none" stroke="#C4A96B" stroke-opacity="0.1" stroke-width="1"/>
-      <!-- checkmark inside -->
-      <polyline points="235,220 265,250 325,190" fill="none" stroke="#C4A96B" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- road lines at bottom -->
-      <line x1="0" y1="400" x2="560" y2="400" stroke="#C4A96B" stroke-opacity="0.06" stroke-width="1"/>
-      <line x1="200" y1="400" x2="160" y2="480" stroke="#C4A96B" stroke-opacity="0.04" stroke-width="1"/>
-      <line x1="360" y1="400" x2="400" y2="480" stroke="#C4A96B" stroke-opacity="0.04" stroke-width="1"/>
-      <text x="30" y="460" font-family="'DM Sans',sans-serif" font-size="9" fill="#5E5C57" letter-spacing="3">ROAD SAFETY ADVOCACY</text>
-    </svg>
-  </div>
-  <div class="hl-copy">
-    <div class="hl-idx">03 — Advocacy</div>
-    <h2 class="hl-h2">Driving culture,<br><i>responsibly shaped</i></h2>
-    <p class="hl-p">In partnership with RTOs across India, we run awareness drives, community safety programs, and the Good Samaritan network — because the finest drivers look out for every road user, not just themselves.</p>
-    <span class="hl-more">Our initiatives →</span>
-  </div>
-</div>
+        <div class="p-4 rounded-xl bg-asphalt border border-white/[0.08]">
+          <h4 class="font-display font-bold text-sm text-offwhite mb-1">2. Repository Root File Layout</h4>
+          <pre class="font-mono text-slatemuted mt-2 leading-relaxed">your-repo/
+├── CNAME          (contains: theopenhood.com)
+├── index.html     (Home Page)
+└── events.html    (Convoys &amp; Events Page)</pre>
+        </div>
+      </div>
 
-<!-- PILLARS TABLE -->
-<section class="s-pillars reveal">
-  <div class="pil-head">
-    <h2>Six pillars of an<br><i>extraordinary</i> membership</h2>
-    <p>TheOpenHood is built on six interconnected dimensions — each one a reason to belong, and together, a community unlike any other in India.</p>
-  </div>
-  <div class="pil-row"><span class="p-n">01</span><span class="p-t"><i>Responsible</i> Car Culture</span><span class="p-d">We champion safe, mindful driving — not just speed and spectacle. Every event, every drive carries our commitment to India's roads.</span></div>
-  <div class="pil-row"><span class="p-n">02</span><span class="p-t">Premium <i>Experiences</i></span><span class="p-d">Curated drives, private track sessions, and bespoke experience zones designed for people who demand more than the ordinary.</span></div>
-  <div class="pil-row"><span class="p-n">03</span><span class="p-t">Exclusive <i>Networking</i></span><span class="p-d">Private gatherings that connect India's most interesting people — vetted, intimate, and never transactional.</span></div>
-  <div class="pil-row"><span class="p-n">04</span><span class="p-t">Road Safety <i>Advocacy</i></span><span class="p-d">Active collaboration with RTOs and road safety bodies to make every journey safer for drivers and the communities we pass through.</span></div>
-  <div class="pil-row"><span class="p-n">05</span><span class="p-t">Automotive <i>Fashion</i></span><span class="p-d">Our own premium apparel line — designed for those who carry the spirit of the road in everything they wear, on and off the circuit.</span></div>
-  <div class="pil-row"><span class="p-n">06</span><span class="p-t">Good <i>Samaritan</i> Program</span><span class="p-d">A community-led assistance network ensuring no member — or fellow road user — is ever left behind.</span></div>
-</section>
-
-<!-- MEMBERSHIP -->
-<section class="s-mem reveal">
-  <div class="mem-top">
-    <h2>A seat at the<br><i>finest table</i></h2>
-    <p>Access is by invitation only. Every tier unlocks a deeper layer of the TheOpenHood world — from drives and events to exclusive merchandise drops and direct community access.</p>
-  </div>
-  <div class="mem-tiers">
-    <div class="m-tier">
-      <div class="t-name">Enthusiast</div>
-      <div class="t-price">₹4,999</div>
-      <div class="t-freq">per year</div>
-      <ul class="t-list">
-        <li>Community drive access</li>
-        <li>Digital membership card</li>
-        <li>Road safety programs</li>
-        <li>Good Samaritan network</li>
-        <li>Members-only newsletter</li>
-      </ul>
-    </div>
-    <div class="m-tier feat">
-      <div class="t-name g">Member</div>
-      <div class="t-price">₹12,999</div>
-      <div class="t-freq">per year</div>
-      <ul class="t-list">
-        <li>All Enthusiast benefits</li>
-        <li>Priority event access</li>
-        <li>Exclusive merchandise drops</li>
-        <li>Private networking dinners</li>
-        <li>RTO partner privileges</li>
-        <li>Early experience bookings</li>
-      </ul>
-    </div>
-    <div class="m-tier">
-      <div class="t-name">Founding Member</div>
-      <div class="t-price">₹24,999</div>
-      <div class="t-freq">per year</div>
-      <ul class="t-list">
-        <li>All Member benefits</li>
-        <li>Founding member badge</li>
-        <li>Co-curate experiences</li>
-        <li>Brand ambassador access</li>
-        <li>Direct founder access</li>
-        <li>Lifetime founding status</li>
-      </ul>
+      <div class="mt-6 flex justify-end">
+        <button type="button" id="close-dns-modal-btn" class="px-5 py-2.5 rounded-xl bg-amber hover:bg-amberHover text-asphalt font-semibold text-xs">
+          Done
+        </button>
+      </div>
     </div>
   </div>
-  <div class="mem-foot">
-    <button class="cta-arrow">Apply for membership <span>→</span></button>
-    <p>Membership is by invitation or application only. All applications are reviewed by the founding team. We keep numbers deliberately small.</p>
-  </div>
-</section>
 
-<!-- EVENTS -->
-<section class="s-events reveal">
-  <div class="ev-head">
-    <h2>On the<br><i>calendar</i></h2>
-    <p>Every event is curated — for setting, story, and the people who will be there. Arrivals are earned, not bought. View upcoming drives, meetups, and community initiatives.</p>
-  </div>
-  <div class="ev-row">
-    <div class="ev-date-box"><div class="ev-day">14</div><div class="ev-mo">Jun 2025</div></div>
-    <div><div class="ev-name">Sunrise Drive — Western Ghats</div><div class="ev-info">Pune → Mahabaleshwar &nbsp;·&nbsp; 28 seats only &nbsp;·&nbsp; Departs 4:30 AM</div></div>
-    <div class="ev-badge">Members</div>
-  </div>
-  <div class="ev-row">
-    <div class="ev-date-box"><div class="ev-day">22</div><div class="ev-mo">Jun 2025</div></div>
-    <div><div class="ev-name">Cars & Conversations — Mumbai</div><div class="ev-info">Bandra Pavilion &nbsp;·&nbsp; Private dining &nbsp;·&nbsp; Invite only</div></div>
-    <div class="ev-badge gold">Founding</div>
-  </div>
-  <div class="ev-row">
-    <div class="ev-date-box"><div class="ev-day">08</div><div class="ev-mo">Jul 2025</div></div>
-    <div><div class="ev-name">Road Safety Summit — RTO × TOH</div><div class="ev-info">All India open event &nbsp;·&nbsp; Community initiative</div></div>
-    <div class="ev-badge gold">Open</div>
-  </div>
-  <div class="ev-row">
-    <div class="ev-date-box"><div class="ev-day">19</div><div class="ev-mo">Jul 2025</div></div>
-    <div><div class="ev-name">Apparel Drop 001 — Launch Preview</div><div class="ev-info">Members-first exclusive preview &nbsp;·&nbsp; Limited quantities</div></div>
-    <div class="ev-badge">Members</div>
-  </div>
-</section>
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERACTIVITY                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lucide Icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
 
-<!-- FOOTER -->
-<footer>
-  <div class="f-brand">
-    <span class="f-logo">TheOpenHood</span>
-    <p>India's premier invite-only automotive lifestyle and enthusiast community. Drive responsibly. Live boldly.</p>
-  </div>
-  <div>
-    <h5>Community</h5>
-    <ul>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Manifesto</a></li>
-      <li><a href="#">Membership</a></li>
-      <li><a href="#">Good Samaritan</a></li>
-    </ul>
-  </div>
-  <div>
-    <h5>Experience</h5>
-    <ul>
-      <li><a href="#">Curated Drives</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="#">Experience Zones</a></li>
-      <li><a href="#">Road Safety</a></li>
-    </ul>
-  </div>
-  <div>
-    <h5>Brand</h5>
-    <ul>
-      <li><a href="#">Merchandise</a></li>
-      <li><a href="#">Media</a></li>
-      <li><a href="#">Press</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
-  </div>
-</footer>
-<div class="f-bottom">
-  <p>© 2025 TheOpenHood. All rights reserved.</p>
-  <p>Designed &amp; built in India.</p>
-</div>
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
 
-<script>
-const obs = new IntersectionObserver(els => els.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), {threshold: 0.08});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 2. Community Garage Category Filter
+      const garageFilterBtns = document.querySelectorAll('.garage-filter-btn');
+      const garageCards = document.querySelectorAll('.garage-card');
+
+      garageFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-garage-filter');
+
+          garageFilterBtns.forEach(b => {
+            b.classList.remove('bg-amber', 'text-asphalt', 'font-semibold');
+            b.classList.add('bg-gunmetal', 'text-slatemuted', 'border', 'border-white/[0.08]', 'font-medium');
+          });
+          btn.classList.remove('bg-gunmetal', 'text-slatemuted', 'border', 'border-white/[0.08]', 'font-medium');
+          btn.classList.add('bg-amber', 'text-asphalt', 'font-semibold');
+
+          garageCards.forEach(card => {
+            const tags = card.getAttribute('data-garage-tags') || '';
+            if (filter === 'all' || tags.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. Build Telemetry & Tech Spec Sheet Modal
+      const buildDatabase = {
+        i20: {
+          title: 'Hyundai i20 1.2 / 1.0 Turbo OEM+ Tourer',
+          subtitle: 'Amazon Green • Owner: Rohan Kulkarni • Wakad, Pune Chapter',
+          specs: [
+            { label: 'Exterior Finish', value: 'Factory Amazon Green • Two-Bucket pH-Neutral Wash Care' },
+            { label: 'Tyres & Alignment', value: 'Continental UltraContact UC6 • 3D Hunter Geometry Tuned' },
+            { label: 'Braking System', value: 'OEM Ventilated Discs • Fresh DOT 4 Fluid & Pad Inspection' },
+            { label: 'Lighting & Visibility', value: 'Philips RacingVision H19 Bulbs (Properly Leveled) + Bosch Wipers' },
+            { label: 'Telemetry & Safety', value: '4K Dual-Channel Dashcam, Digital TPMS & Compact Tyre Inflator' }
+          ],
+          notes: 'Maintained on a strict 7,500 km synthetic oil service schedule. Keeps 100% factory exhaust for silent early-morning departures through residential Wakad and Sahyadri villages.'
+        },
+        rapid: {
+          title: '2021 Skoda Rapid 1.0 TSI Monte Carlo',
+          subtitle: '6-Speed Manual • Owner: Siddharth Deshmukh • Balewadi, Pune',
+          specs: [
+            { label: 'Powertrain', value: '1.0L TSI Turbo-Petrol (Stock ECU, OEM Air Intake)' },
+            { label: 'Suspension', value: 'Bilstein B4 OEM-Spec Dampers + Refreshed Strut Mounts' },
+            { label: 'Braking System', value: 'Brembo OEM Replacement Rotors + DOT 5.1 High-Temp Fluid' },
+            { label: 'Tyres & Wheels', value: 'Michelin Pilot Sport 4 (195/55 R16) on Factory Clubber Alloys' },
+            { label: 'Convoy Gear', value: 'Walkie CH-04 Base Unit, Warning Triangle & First-Aid Kit' }
+          ],
+          notes: 'Serves as lead pace-setter car on Tamhini and Varandha Ghat runs. Prioritizes smooth corner entry, engine braking on descents, and predictable convoy rhythm.'
+        },
+        city: {
+          title: '2018 Honda City ZX 1.5 i-VTEC',
+          subtitle: '5-Speed Manual • Owner: Ananya Patwardhan • Kothrud, Pune',
+          specs: [
+            { label: 'Powertrain', value: '1.5L SOHC i-VTEC Naturally Aspirated (100% Factory Spec)' },
+            { label: 'Suspension & Bushings', value: 'Full Lower Control Arm & Sway-Bar Bushing Refresh at 65k km' },
+            { label: 'Tyres', value: 'Yokohama BlueEarth-GT AE51 (185/55 R16) • Nitrogen Check Pre-Run' },
+            { label: 'Lighting', value: 'Factory LED Headlamps Checked for Zero Oncoming Glare' },
+            { label: 'Documentation', value: 'Comprehensive Zero-Dep Insurance, Valid PUC & DigiLocker RC' }
+          ],
+          notes: 'Demonstrates how preventative maintenance keeps a 74,000+ km daily sedan feeling tight, responsive, and effortless on 300 km Konkan highway tours.'
+        },
+        thar: {
+          title: '2023 Mahindra Thar LX 4x4 Hard-Top',
+          subtitle: '2.2L mHawk Diesel • Owner: Vikramaditya Rao • PCMC, Pune',
+          specs: [
+            { label: 'Drivetrain', value: '2.2L mHawk Diesel • Shift-on-the-Fly 4x4 High/Low' },
+            { label: 'Tyres', value: 'BFGoodrich All-Terrain T/A KO2 (255/65 R18)' },
+            { label: 'Convoy Role', value: 'Dedicated Tail Sweep & Roadside Support Vehicle' },
+            { label: 'Recovery Gear', value: 'Twin-Cylinder Air Compressor, 8-Ton Kinetic Tow Strap & Shackles' },
+            { label: 'Emergency Kit', value: 'Lithium Jump-Starter Pack, Fire Extinguisher & Trauma First-Aid' }
+          ],
+          notes: 'Rides at the rear of every monsoon and coastal convoy so no member is ever stranded by a puncture, low battery, or unexpected road hazard.'
+        }
+      };
+
+      const specModal = document.getElementById('spec-modal');
+      const specModalTitle = document.getElementById('spec-modal-title');
+      const specModalSubtitle = document.getElementById('spec-modal-subtitle');
+      const specModalGrid = document.getElementById('spec-modal-grid');
+      const specModalNotes = document.getElementById('spec-modal-notes');
+
+      document.querySelectorAll('.open-spec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-build');
+          const build = buildDatabase[key];
+          if (!build) return;
+
+          specModalTitle.textContent = build.title;
+          specModalSubtitle.textContent = build.subtitle;
+          specModalNotes.textContent = build.notes;
+
+          specModalGrid.innerHTML = build.specs.map(item => `
+            <div class="p-3 rounded-xl bg-asphalt border border-white/[0.08] flex flex-col sm:flex-row sm:justify-between gap-1">
+              <span class="text-slatemuted uppercase">${item.label}</span>
+              <span class="text-offwhite font-medium sm:text-right">${item.value}</span>
+            </div>
+          `).join('');
+
+          specModal.classList.remove('hidden');
+          specModal.classList.add('flex');
+        });
+      });
+
+      function closeSpecModal() {
+        specModal.classList.add('hidden');
+        specModal.classList.remove('flex');
+      }
+      document.getElementById('close-spec-modal').addEventListener('click', closeSpecModal);
+      document.getElementById('close-spec-modal-btn').addEventListener('click', closeSpecModal);
+      specModal.addEventListener('click', (e) => { if (e.target === specModal) closeSpecModal(); });
+
+      // 4. Interactive 5-Point Safe Driving Pledge & Digital Member Gate Pass
+      const pledgeCheckboxes = document.querySelectorAll('.pledge-checkbox');
+      const pledgeProgressBadge = document.getElementById('pledge-progress-badge');
+      const pledgeNameInput = document.getElementById('pledge-name');
+      const pledgeCityInput = document.getElementById('pledge-city');
+      const pledgeMachineInput = document.getElementById('pledge-machine');
+      const pledgeErrorBox = document.getElementById('pledge-error-box');
+      const generatePassBtn = document.getElementById('generate-pass-btn');
+
+      const passDriverDisplay = document.getElementById('pass-driver-display');
+      const passMachineDisplay = document.getElementById('pass-machine-display');
+      const passCityDisplay = document.getElementById('pass-city-display');
+      const passStatusDisplay = document.getElementById('pass-status-display');
+      const passSerialBadge = document.getElementById('pass-serial-badge');
+      const passFooterSeal = document.getElementById('pass-footer-seal');
+      const passActionsBar = document.getElementById('pass-actions-bar');
+
+      let generatedMemberPassText = '';
+      let currentMemberSerial = '';
+
+      function updatePledgeCount() {
+        const checkedCount = Array.from(pledgeCheckboxes).filter(cb => cb.checked).length;
+        pledgeProgressBadge.textContent = `${checkedCount} / 5 Verified`;
+        passStatusDisplay.textContent = `${checkedCount}/5 Rules Verified`;
+
+        if (checkedCount === 5) {
+          pledgeProgressBadge.classList.remove('bg-amber/15', 'text-amber', 'border-amber/30');
+          pledgeProgressBadge.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border-emerald-500/30');
+          passStatusDisplay.classList.remove('text-slatemuted');
+          passStatusDisplay.classList.add('text-emerald-400');
+        } else {
+          pledgeProgressBadge.classList.add('bg-amber/15', 'text-amber', 'border-amber/30');
+          pledgeProgressBadge.classList.remove('bg-emerald-500/15', 'text-emerald-400', 'border-emerald-500/30');
+          passStatusDisplay.classList.add('text-slatemuted');
+          passStatusDisplay.classList.remove('text-emerald-400');
+        }
+      }
+
+      pledgeCheckboxes.forEach(cb => cb.addEventListener('change', updatePledgeCount));
+
+      pledgeNameInput.addEventListener('input', () => {
+        passDriverDisplay.textContent = pledgeNameInput.value.trim() || 'Awaiting Signature';
+      });
+      pledgeCityInput.addEventListener('input', () => {
+        const city = pledgeCityInput.value.trim();
+        passCityDisplay.textContent = city ? `${city} Chapter` : 'Pune Chapter';
+      });
+      pledgeMachineInput.addEventListener('input', () => {
+        passMachineDisplay.textContent = pledgeMachineInput.value.trim() || 'Enter Car / Bike Model';
+      });
+
+      generatePassBtn.addEventListener('click', () => {
+        const checkedCount = Array.from(pledgeCheckboxes).filter(cb => cb.checked).length;
+        const name = pledgeNameInput.value.trim();
+        const city = pledgeCityInput.value.trim() || 'Pune';
+        const machine = pledgeMachineInput.value.trim();
+
+        if (checkedCount < 5) {
+          pledgeErrorBox.textContent = `Please verify all 5 Safe Driving Charter commitments (${checkedCount}/5 checked) before generating your pass.`;
+          pledgeErrorBox.classList.remove('hidden');
+          return;
+        }
+
+        if (!name || !machine) {
+          pledgeErrorBox.textContent = 'Please enter both your Full Name and Car / Bike Model (*) to issue your digital member pass.';
+          pledgeErrorBox.classList.remove('hidden');
+          return;
+        }
+
+        pledgeErrorBox.classList.add('hidden');
+
+        const randomDigits = Math.floor(1000 + Math.random() * 9000);
+        currentMemberSerial = `TOH-IND-${randomDigits}`;
+
+        passSerialBadge.textContent = currentMemberSerial;
+        passSerialBadge.classList.remove('bg-steel', 'border-white/10', 'text-slatemuted');
+        passSerialBadge.classList.add('bg-amber', 'text-asphalt', 'border-amber');
+
+        passDriverDisplay.textContent = name;
+        passMachineDisplay.textContent = machine;
+        passCityDisplay.textContent = `${city} Chapter`;
+        passStatusDisplay.textContent = '✓ 5/5 Safe Driving Charter Signed';
+        passStatusDisplay.classList.remove('text-slatemuted');
+        passStatusDisplay.classList.add('text-emerald-400');
+
+        passFooterSeal.textContent = '✓ SAFE DRIVER PLEDGE VERIFIED';
+        passFooterSeal.classList.remove('text-slatemuted');
+        passFooterSeal.classList.add('text-emerald-400');
+
+        generatedMemberPassText = [
+          '========================================',
+          'THEOPENHOOD — OFFICIAL MEMBER GATE PASS',
+          'Respect the Machine. Own the Tarmac.',
+          '========================================',
+          `Member Serial : ${currentMemberSerial}`,
+          `Driver Name   : ${name}`,
+          `Home Chapter  : ${city} Chapter`,
+          `Machine       : ${machine}`,
+          'Charter       : 5/5 Safe Driving Pledge Verified',
+          'Website       : https://theopenhood.com',
+          '========================================'
+        ].join('\n');
+
+        passActionsBar.classList.remove('hidden');
+      });
+
+      // Copy Member Pass (using execCommand for iframe/browser compatibility)
+      const copyMemberPassBtn = document.getElementById('copy-member-pass-btn');
+      const passCopyMsg = document.getElementById('pass-copy-msg');
+
+      copyMemberPassBtn.addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = generatedMemberPassText;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          passCopyMsg.textContent = 'Member Pass copied to clipboard!';
+          passCopyMsg.classList.remove('hidden');
+        } catch (err) {
+          passCopyMsg.textContent = 'Unable to auto-copy; please use Download Pass (.txt).';
+          passCopyMsg.classList.remove('hidden');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Download Member Pass as .txt
+      document.getElementById('download-member-pass-btn').addEventListener('click', () => {
+        const blob = new Blob([generatedMemberPassText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentMemberSerial || 'TOH-MEMBER-PASS'}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // 5. GitHub Pages & DNS Modal
+      const dnsModal = document.getElementById('dns-modal');
+      document.getElementById('open-dns-modal-btn').addEventListener('click', () => {
+        dnsModal.classList.remove('hidden');
+        dnsModal.classList.add('flex');
+      });
+      function closeDnsModal() {
+        dnsModal.classList.add('hidden');
+        dnsModal.classList.remove('flex');
+      }
+      document.getElementById('close-dns-modal').addEventListener('click', closeDnsModal);
+      document.getElementById('close-dns-modal-btn').addEventListener('click', closeDnsModal);
+      dnsModal.addEventListener('click', (e) => { if (e.target === dnsModal) closeDnsModal(); });
+
+      // Close modals with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSpecModal();
+          closeDnsModal();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
